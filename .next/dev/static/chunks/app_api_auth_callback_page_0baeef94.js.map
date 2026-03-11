@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/HomePC/Desktop/autopsy/app/api/auth/callback/page.js"],"sourcesContent":["\"use client\";\nimport { useEffect } from \"react\";\nimport { useRouter } from \"next/navigation\";\nimport { createClient } from \"@supabase/supabase-js\";\n\nexport default function AuthCallback() {\n  const router = useRouter();\n\n  useEffect(() => {\n    const supabase = createClient(\n      process.env.NEXT_PUBLIC_SUPABASE_URL,\n      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,\n      { auth: { flowType: \"pkce\" } }\n    );\n\n    supabase.auth.getSession().then(({ data: { session } }) => {\n      if (session) {\n        router.push(\"/dashboard\");\n      } else {\n        router.push(\"/?error=auth_failed\");\n      }\n    });\n  }, [router]);\n\n  return <p>Logging you in...</p>;\n}"],"names":[],"mappings":";;;;AAUM;;AATN;AACA;AACA;;;AAHA;;;;AAKe,SAAS;;IACtB,MAAM,SAAS,IAAA,kJAAS;IAExB,IAAA,0KAAS;kCAAC;YACR,MAAM,WAAW,IAAA,iMAAY,sUAG3B;gBAAE,MAAM;oBAAE,UAAU;gBAAO;YAAE;YAG/B,SAAS,IAAI,CAAC,UAAU,GAAG,IAAI;0CAAC,CAAC,EAAE,MAAM,EAAE,OAAO,EAAE,EAAE;oBACpD,IAAI,SAAS;wBACX,OAAO,IAAI,CAAC;oBACd,OAAO;wBACL,OAAO,IAAI,CAAC;oBACd;gBACF;;QACF;iCAAG;QAAC;KAAO;IAEX,qBAAO,6LAAC;kBAAE;;;;;;AACZ;GApBwB;;QACP,kJAAS;;;KADF"}}]
+}
